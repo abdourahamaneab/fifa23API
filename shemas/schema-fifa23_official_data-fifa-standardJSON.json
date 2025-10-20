@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "_id",
+    "Age",
+    "Best Overall Rating",
+    "Body Type",
+    "Club Logo",
+    "Contract Valid Until",
+    "Flag",
+    "Height",
+    "ID",
+    "International Reputation",
+    "Joined",
+    "Kit Number",
+    "Loaned From",
+    "Name",
+    "Nationality",
+    "Overall",
+    "Photo",
+    "Position",
+    "Potential",
+    "Preferred Foot",
+    "Real Face",
+    "Release Clause",
+    "Skill Moves",
+    "Special",
+    "Value",
+    "Wage",
+    "Weak Foot",
+    "Weight",
+    "Work Rate"
+  ],
+  "properties": {
+    "_id": {
+      "$ref": "#/$defs/ObjectId"
+    },
+    "Age": {
+      "type": "integer"
+    },
+    "Best Overall Rating": {
+      "type": "string"
+    },
+    "Body Type": {
+      "type": "string"
+    },
+    "Club": {
+      "type": "string"
+    },
+    "Club Logo": {
+      "type": "string"
+    },
+    "Contract Valid Until": {
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "Flag": {
+      "type": "string"
+    },
+    "Height": {
+      "type": "string"
+    },
+    "ID": {
+      "type": "integer"
+    },
+    "International Reputation": {
+      "$ref": "#/$defs/Double"
+    },
+    "Joined": {
+      "type": "string"
+    },
+    "Kit Number": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Double"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Loaned From": {
+      "type": "string"
+    },
+    "Name": {
+      "type": "string"
+    },
+    "Nationality": {
+      "type": "string"
+    },
+    "Overall": {
+      "type": "integer"
+    },
+    "Photo": {
+      "type": "string"
+    },
+    "Position": {
+      "type": "string"
+    },
+    "Potential": {
+      "type": "integer"
+    },
+    "Preferred Foot": {
+      "type": "string"
+    },
+    "Real Face": {
+      "type": "string"
+    },
+    "Release Clause": {
+      "type": "string"
+    },
+    "Skill Moves": {
+      "$ref": "#/$defs/Double"
+    },
+    "Special": {
+      "type": "integer"
+    },
+    "Value": {
+      "type": "string"
+    },
+    "Wage": {
+      "type": "string"
+    },
+    "Weak Foot": {
+      "$ref": "#/$defs/Double"
+    },
+    "Weight": {
+      "type": "string"
+    },
+    "Work Rate": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "ObjectId": {
+      "type": "object",
+      "properties": {
+        "$oid": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{24}$"
+        }
+      },
+      "required": [
+        "$oid"
+      ],
+      "additionalProperties": false
+    },
+    "Double": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "$numberDouble": {
+              "enum": [
+                "Infinity",
+                "-Infinity",
+                "NaN"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

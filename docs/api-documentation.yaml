@@ -1,0 +1,100 @@
+openapi: 3.0.0
+info:
+  title: FIFA23 API
+  version: 1.0.0
+  description: API pour consulter les joueurs FIFA23
+servers:
+  - url: http://localhost:3000
+paths:
+  /api/players:
+    get:
+      summary: Liste les joueurs (pagination)
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+          description: Numéro de page (défaut 1)
+        - in: query
+          name: limit
+          schema:
+            type: integer
+          description: Nombre de résultats par page (défaut 20)
+      responses:
+        '200':
+          description: Liste des joueurs
+    post:
+      summary: Crée un joueur
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '201':
+          description: Joueur créé
+
+  /api/players/{id}:
+    get:
+      summary: Récupère un joueur par ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Joueur
+        '404':
+          description: Non trouvé
+    put:
+      summary: Met à jour un joueur par ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Joueur mis à jour
+    delete:
+      summary: Supprime un joueur par ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Supprimé
+
+  /api/players/search:
+    get:
+      summary: Recherche des joueurs
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Résultats de recherche
+
+  /api/players/stats:
+    get:
+      summary: Statistiques agrégées
+      responses:
+        '200':
+          description: Statistiques
+
+components: {}
