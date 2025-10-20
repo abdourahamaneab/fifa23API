@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: FIFA23 API
   version: 1.0.0
-  description: API pour consulter les joueurs FIFA23
+  description: API pour consulter et gérer les joueurs FIFA23
 servers:
   - url: http://localhost:3000
 paths:
@@ -23,6 +23,12 @@ paths:
       responses:
         '200':
           description: Liste des joueurs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Player'
     post:
       summary: Crée un joueur
       requestBody:
@@ -30,10 +36,33 @@ paths:
         content:
           application/json:
             schema:
-              type: object
+              $ref: '#/components/schemas/PlayerInput'
+            examples:
+              joueur:
+                summary: Exemple d'un joueur
+                value:
+                  ID: 12345
+                  Name: "Nouveau Joueur"
+                  Age: 25
+                  Overall: 85
+                  Potential: 90
+                  Club: "FC Barcelone"
+                  Nationality: "France"
+                  Position: "ST"
+                  Value_raw: "€50M"
+                  Height: "185cm"
+                  Weight: "80kg"
+                  PreferredFoot: "Right"
+                  SkillMoves: 4
+                  WeakFoot: 3
+                  WorkRate: "High/Medium"
       responses:
         '201':
           description: Joueur créé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Player'
 
   /api/players/{id}:
     get:
@@ -44,11 +73,24 @@ paths:
           required: true
           schema:
             type: integer
+          description: ID numérique du joueur
       responses:
         '200':
           description: Joueur
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Player'
         '404':
           description: Non trouvé
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Joueur non trouvé"
     put:
       summary: Met à jour un joueur par ID
       parameters:
@@ -57,15 +99,37 @@ paths:
           required: true
           schema:
             type: integer
+          description: ID numérique du joueur
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              type: object
+              $ref: '#/components/schemas/PlayerInput'
+            examples:
+              miseAJour:
+                summary: Exemple de mise à jour
+                value:
+                  Overall: 87
+                  Club: "Paris Saint-Germain"
+                  Value_raw: "€65M"
       responses:
         '200':
           description: Joueur mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Player'
+        '404':
+          description: Non trouvé
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Joueur non trouvé"
     delete:
       summary: Supprime un joueur par ID
       parameters:
@@ -74,9 +138,28 @@ paths:
           required: true
           schema:
             type: integer
+          description: ID numérique du joueur
       responses:
         '200':
           description: Supprimé
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Supprimé"
+        '404':
+          description: Non trouvé
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Joueur non trouvé"
 
   /api/players/search:
     get:
@@ -86,15 +169,216 @@ paths:
           name: q
           schema:
             type: string
+          required: true
+          description: Terme de recherche
       responses:
         '200':
           description: Résultats de recherche
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Player'
 
   /api/players/stats:
     get:
-      summary: Statistiques agrégées
+      summary: Statistiques agrégées par nationalité
       responses:
         '200':
           description: Statistiques
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    _id:
+                      type: string
+                      description: Nationalité
+                    count:
+                      type: integer
+                      description: Nombre de joueurs
+                    avgValue:
+                      type: number
+                      description: Valeur moyenne en euros
+                    avgOverall:
+                      type: number
+                      description: Note moyenne globale
+                example:
+                  - _id: "France"
+                    count: 120
+                    avgValue: 15000000
+                    avgOverall: 78.5
+                  - _id: "Brésil"
+                    count: 98
+                    avgValue: 12000000
+                    avgOverall: 77.2
 
-components: {}
+  /api/status:
+    get:
+      summary: Vérifie l'état de l'API et de la base de données
+      responses:
+        '200':
+          description: Statut de l'API
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  database:
+                    type: object
+
+  /api/samples:
+    get:
+      summary: Récupère un échantillon de joueurs
+      responses:
+        '200':
+          description: Échantillon de joueurs
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  samples:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Player'
+
+components:
+  schemas:
+    Player:
+      type: object
+      properties:
+        ID:
+          type: integer
+          description: Identifiant unique du joueur
+        Name:
+          type: string
+          description: Nom complet du joueur
+        Age:
+          type: integer
+          description: Âge du joueur
+        Overall:
+          type: integer
+          description: Note globale du joueur (0-99)
+        Potential:
+          type: integer
+          description: Potentiel du joueur (0-99)
+        Club:
+          type: string
+          description: Club actuel du joueur
+        Nationality:
+          type: string
+          description: Nationalité du joueur
+        Position:
+          type: string
+          description: Position principale du joueur
+        Value_raw:
+          type: string
+          description: Valeur du joueur en format texte (ex. €50M)
+        Value_eur:
+          type: integer
+          description: Valeur du joueur en euros
+        Wage_raw:
+          type: string
+          description: Salaire du joueur en format texte
+        Wage_eur:
+          type: integer
+          description: Salaire du joueur en euros
+        ReleaseClause_raw:
+          type: string
+          description: Clause libératoire en format texte
+        ReleaseClause_eur:
+          type: integer
+          description: Clause libératoire en euros
+        Height:
+          type: string
+          description: Taille du joueur
+        Weight:
+          type: string
+          description: Poids du joueur
+        PreferredFoot:
+          type: string
+          description: Pied préféré (Left/Right)
+        SkillMoves:
+          type: integer
+          description: Niveau de gestes techniques (1-5)
+        WeakFoot:
+          type: integer
+          description: Qualité du mauvais pied (1-5)
+        WorkRate:
+          type: string
+          description: Éthique de travail (ex. High/Medium)
+        Special:
+          type: integer
+          description: Note spéciale
+        createdAt:
+          type: string
+          format: date-time
+          description: Date de création
+        updatedAt:
+          type: string
+          format: date-time
+          description: Date de dernière modification
+      required:
+        - Name
+    
+    PlayerInput:
+      type: object
+      properties:
+        ID:
+          type: integer
+          description: Identifiant unique du joueur
+        Name:
+          type: string
+          description: Nom complet du joueur
+        Age:
+          type: integer
+          description: Âge du joueur
+        Overall:
+          type: integer
+          description: Note globale du joueur (0-99)
+        Potential:
+          type: integer
+          description: Potentiel du joueur (0-99)
+        Club:
+          type: string
+          description: Club actuel du joueur
+        Nationality:
+          type: string
+          description: Nationalité du joueur
+        Position:
+          type: string
+          description: Position principale du joueur
+        Value_raw:
+          type: string
+          description: Valeur du joueur en format texte (ex. €50M)
+        Height:
+          type: string
+          description: Taille du joueur
+        Weight:
+          type: string
+          description: Poids du joueur
+        PreferredFoot:
+          type: string
+          description: Pied préféré (Left/Right)
+        SkillMoves:
+          type: integer
+          description: Niveau de gestes techniques (1-5)
+        WeakFoot:
+          type: integer
+          description: Qualité du mauvais pied (1-5)
+        WorkRate:
+          type: string
+          description: Éthique de travail (ex. High/Medium)
+        Special:
+          type: integer
+          description: Note spéciale
+      required:
+        - Name

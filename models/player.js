@@ -50,4 +50,4 @@ PlayerSchema.pre('save', function(next) {
   next();
 });
 
-module.exports = mongoose.model('Player', PlayerSchema);
+module.exports = mongoose.model('Players', PlayerSchema);
