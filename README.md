@@ -7,9 +7,8 @@ Installation rapide :
 2. cd fifa23-api
 3. cp .env.example .env -> modifier si nécessaire
 4. npm install
-5. Placer le fichier data/fifa23.json dans /data
-6. npm run import   # importe et normalise les données dans MongoDB local
-7. npm run dev      # lance le serveur en dev (nodemon)
+5. npm run import   # importe et normalise les données dans MongoDB local
+6. npm run dev      # lance le serveur en dev (nodemon)
 
 Endpoints principaux :
 - GET /api/players?page=1&limit=20
